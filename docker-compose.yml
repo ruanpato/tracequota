@@ -65,6 +65,8 @@ services:
       # TraceQuota uses Phoenix for sanitized traces, not model execution.
       PHOENIX_DISABLE_AGENT_ASSISTANT: 'true'
       PHOENIX_ENABLE_MCP_SERVER: 'false'
+      # Phoenix 22 enables authentication by default; the stack is single-user and loopback-only.
+      PHOENIX_ENABLE_AUTH: 'false'
     volumes: [phoenix-data:/data]
     ports: ['127.0.0.1:${PHOENIX_PORT:-6006}:6006']
     healthcheck:

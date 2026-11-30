@@ -44,7 +44,7 @@ def check():
                 },
             )
             response.raise_for_status()
-            assert response.json().get("data", {}).get("getTraceByOtelId", {}).get("traceId") == trace
+            assert ((response.json().get("data") or {}).get("getTraceByOtelId") or {}).get("traceId") == trace
 
         eventually(phoenix)
         metrics = client.get(os.getenv("COLLECTOR_METRICS_URL", "http://127.0.0.1:8889") + "/metrics")

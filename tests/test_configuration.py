@@ -23,6 +23,7 @@ def test_compose_is_local_and_has_persistent_services():
     phoenix = compose["services"]["phoenix"]["environment"]
     assert phoenix["PHOENIX_DISABLE_AGENT_ASSISTANT"] == "true"
     assert phoenix["PHOENIX_ENABLE_MCP_SERVER"] == "false"
+    assert phoenix["PHOENIX_ENABLE_AUTH"] == "false"
 
 
 def test_privacy_allowlist_in_all_collector_pipelines():

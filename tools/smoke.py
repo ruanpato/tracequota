@@ -51,7 +51,7 @@ with httpx.Client(timeout=20) as client:
             },
         )
         result.raise_for_status()
-        assert result.json().get("data", {}).get("getTraceByOtelId", {}).get("traceId") == trace, result.text
+        assert ((result.json().get("data") or {}).get("getTraceByOtelId") or {}).get("traceId") == trace, result.text
 
     eventually(phoenix)
     mixed = client.get(API + f"/api/tasks/multi-demo-{DAY}-03").json()
@@ -66,7 +66,7 @@ with httpx.Client(timeout=20) as client:
             },
         )
         result.raise_for_status()
-        assert result.json().get("data", {}).get("getTraceByOtelId", {}).get("traceId") == mixed_trace
+        assert ((result.json().get("data") or {}).get("getTraceByOtelId") or {}).get("traceId") == mixed_trace
 
     eventually(mixed_phoenix)
 
