@@ -6,6 +6,8 @@ Refresh frontend, backend, image and workflow dependencies; group Dependabot upd
 
 2026-11-23: Move the API image, CI and documented host setup to Python 3.15. Refresh certifi for PYSEC-2026-4320 and move Pydantic, MarkupSafe and PyYAML to releases that publish CPython 3.15 wheels. Update Vite and Vitest to releases without the advisories reported by `npm audit`.
 
+2026-11-30: Rename the backend lock file to `apps/api/requirements.lock.txt` so the weekly Dependabot pip job can read the pins that `apps/api/requirements.txt` includes.
+
 ## 0.2.0 — 2026-09-28
 
 Private publication readiness: Apache-2.0 copyright/NOTICE and image attribution, en-US/UTC formatting, complete Quickstart/configuration/development documentation, publication hygiene and secret scanning, corrected default API runtime target, writable test caches, and measured container acceptance. See [release readiness](docs/release-readiness.md).

@@ -3,8 +3,8 @@
 
 FROM python:3.15.2-slim-bookworm AS dependencies
 WORKDIR /app
-COPY apps/api/requirements.lock /tmp/requirements.lock
-RUN pip install --no-cache-dir --prefix=/install -r /tmp/requirements.lock
+COPY apps/api/requirements.lock.txt /tmp/requirements.lock.txt
+RUN pip install --no-cache-dir --prefix=/install -r /tmp/requirements.lock.txt
 
 FROM python:3.15.2-slim-bookworm AS app
 LABEL org.opencontainers.image.title="TraceQuota API" \
