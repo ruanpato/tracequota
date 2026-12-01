@@ -1,2 +1,2 @@
 # Exact reproducible Python dependency pins.
--r requirements.lock
+-r requirements.lock.txt

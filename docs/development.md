@@ -34,7 +34,7 @@ Use Python 3.15 and Node.js 24. On macOS/Linux:
 
 ```bash
 python3 -m venv .venv
-.venv/bin/python -m pip install -r apps/api/requirements.lock
+.venv/bin/python -m pip install -r apps/api/requirements.lock.txt
 .venv/bin/python -m pytest -q
 .venv/bin/python -m ruff check apps/api examples tools tests integrations
 .venv/bin/python -m ruff format --check apps/api examples tools tests integrations
@@ -62,7 +62,7 @@ gitleaks dir --redact --no-banner .
 gitleaks git --redact --no-banner .
 ```
 
-The documentation checker verifies relative links/headings; `--external` adds network checks. Scan a clean staged export before publication to exclude ignored dependencies/auth files. Gitleaks is optional for developers, not a backend dependency. Redact logs and never publish credential snippets. Audit Python with `pip-audit -r apps/api/requirements.lock` and npm with `npm audit --audit-level=moderate`.
+The documentation checker verifies relative links/headings; `--external` adds network checks. Scan a clean staged export before publication to exclude ignored dependencies/auth files. Gitleaks is optional for developers, not a backend dependency. Redact logs and never publish credential snippets. Audit Python with `pip-audit -r apps/api/requirements.lock.txt` and npm with `npm audit --audit-level=moderate`.
 
 ## Contribution boundaries
 
