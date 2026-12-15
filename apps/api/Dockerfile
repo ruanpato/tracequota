@@ -1,12 +1,12 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright 2026 Ruan Pato
 
-FROM python:3.15.2-slim-bookworm AS dependencies
+FROM python:3.15.3-slim-bookworm AS dependencies
 WORKDIR /app
 COPY apps/api/requirements.lock.txt /tmp/requirements.lock.txt
 RUN pip install --no-cache-dir --prefix=/install -r /tmp/requirements.lock.txt
 
-FROM python:3.15.2-slim-bookworm AS app
+FROM python:3.15.3-slim-bookworm AS app
 LABEL org.opencontainers.image.title="TraceQuota API" \
       org.opencontainers.image.description="Local-first observability and quota intelligence for AI coding agents" \
       org.opencontainers.image.source="https://github.com/ruanpato/tracequota" \
